@@ -1,0 +1,9 @@
+{
+  "appId": "com.mdvinyl.hifi",
+  "appName": "MD Vinyl",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "backgroundColor": "#000000"
+  }
+}
