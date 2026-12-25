@@ -32,10 +32,42 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Inject Audio Permissions for Auto-Sync
+      - name: Apply Custom MD Vinyl App Icon
+        run: |
+          python3 -c "import PIL" 2>/dev/null || pip3 install --break-system-packages --quiet pillow || pip3 install --quiet pillow
+          python3 - << 'EOF'
+          from pathlib import Path
+          from PIL import Image
+
+          res = Path("android/app/src/main/res")
+          sizes = {
+              "mipmap-mdpi": (48, 108),
+              "mipmap-hdpi": (72, 162),
+              "mipmap-xhdpi": (96, 216),
+              "mipmap-xxhdpi": (144, 324),
+              "mipmap-xxxhdpi": (192, 432),
+          }
+
+          full_img = Image.open("assets/app-icon.png").convert("RGBA")
+          fg_img = Image.open("assets/app-icon-foreground.png").convert("RGBA")
+
+          for folder, (ic_sz, fg_sz) in sizes.items():
+              d = res / folder
+              d.mkdir(parents=True, exist_ok=True)
+              full_img.resize((ic_sz, ic_sz), Image.Resampling.LANCZOS).save(d / "ic_launcher.png")
+              full_img.resize((ic_sz, ic_sz), Image.Resampling.LANCZOS).save(d / "ic_launcher_round.png")
+              fg_img.resize((fg_sz, fg_sz), Image.Resampling.LANCZOS).save(d / "ic_launcher_foreground.png")
+
+          bg_xml = res / "values" / "ic_launcher_background.xml"
+          bg_xml.parent.mkdir(parents=True, exist_ok=True)
+          bg_xml.write_text('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#0B0C10</color>\n</resources>\n')
+          print("Custom MD Vinyl Android icons applied successfully.")
+          EOF
+
+      - name: Inject Android Permissions (Audio, Haptics, Lock Screen)
         run: |
           MANIFEST="android/app/src/main/AndroidManifest.xml"
-          sed -i 's|<application|<uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />\n    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />\n    <application|' "$MANIFEST"
+          sed -i 's|<application|<uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />\n    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />\n    <uses-permission android:name="android.permission.VIBRATE" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.WAKE_LOCK" />\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />\n    <application|' "$MANIFEST"
 
       - name: Build Debug APK
         run: |
@@ -48,4 +80,5 @@ jobs:
         with:
           name: MD-Vinyl-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
+
 
