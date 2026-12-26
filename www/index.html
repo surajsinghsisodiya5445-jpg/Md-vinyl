@@ -2216,6 +2216,155 @@
     border-top: 1px solid rgba(128, 128, 128, 0.12);
   }
 
+
+  /* ==================== V19: HIDDEN SANCTUARY PLAYLIST, VOICE FILTER, OPEN-WITH HANDLER ==================== */
+  #pl-vault-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 82;
+    background: rgba(0, 0, 0, 0.56);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 280ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  #pl-vault-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  #pl-vault-sheet {
+    position: fixed;
+    left: 14px;
+    right: 14px;
+    bottom: max(14px, var(--safe-bottom));
+    max-width: 420px;
+    margin: 0 auto;
+    max-height: 76vh;
+    border-radius: 30px;
+    background: linear-gradient(165deg, rgba(16, 18, 26, 0.94), rgba(8, 9, 14, 0.98));
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 26px 70px rgba(0, 0, 0, 0.68), inset 0 1px 1.5px rgba(255, 255, 255, 0.22);
+    padding: 18px 16px 20px;
+    color: #f8fafc;
+    z-index: 85;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(0, 26px, 0) scale(0.96);
+    transition: opacity 300ms cubic-bezier(0.32, 0.72, 0, 1), transform 360ms cubic-bezier(0.32, 0.72, 0, 1);
+    will-change: transform, opacity;
+  }
+  html[data-theme="glass"] #pl-vault-sheet {
+    background: linear-gradient(165deg, rgba(255, 255, 255, 0.84), rgba(235, 243, 255, 0.74));
+    color: #11131a;
+    border-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(26px) saturate(210%);
+    -webkit-backdrop-filter: blur(26px) saturate(210%);
+  }
+  #pl-vault-sheet.is-open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  .plv-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .plv-title {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .plv-create {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .plv-input {
+    flex: 1;
+    height: 36px;
+    border-radius: 999px;
+    border: 1px solid rgba(128, 128, 128, 0.24);
+    background: rgba(128, 128, 128, 0.1);
+    color: inherit;
+    padding: 0 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    outline: none;
+  }
+  .plv-pills {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.14);
+  }
+  .plv-pills::-webkit-scrollbar { display: none; }
+  .plv-chip {
+    flex: 0 0 auto;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(128, 128, 128, 0.22);
+    background: transparent;
+    color: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    opacity: 0.72;
+    transition: opacity 180ms ease, border-color 180ms ease, background 180ms ease;
+  }
+  .plv-chip.is-on {
+    opacity: 1;
+    border-color: var(--lava-soft-2);
+    background: rgba(255, 122, 26, 0.16);
+    color: var(--lava-soft-2);
+  }
+  .plv-tracks {
+    max-height: 44vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    scrollbar-width: none;
+  }
+  .plv-tracks::-webkit-scrollbar { display: none; }
+  .plv-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 16px;
+    background: rgba(128, 128, 128, 0.08);
+    cursor: pointer;
+    transition: transform 160ms ease, background 180ms ease;
+  }
+  .plv-row:active { transform: scale(0.98); }
+  .plv-row.is-active {
+    background: rgba(255, 122, 26, 0.18);
+    border: 1px solid rgba(255, 122, 26, 0.36);
+  }
+  .plv-row-title {
+    flex: 1;
+    min-width: 0;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .plv-row-sub {
+    font-size: 10.5px;
+    opacity: 0.62;
+  }
+  .plv-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
 </style>
 </head>
 <body>
@@ -2817,6 +2966,30 @@
   </div>
   <input id="vault-file-input" type="file" accept=".json,application/json" style="display:none;" />
 
+    <!-- ================= HIDDEN SANCTUARY PLAYLIST (LONG-PRESS PLAY/PAUSE PILL) ================= -->
+  <div id="pl-vault-backdrop"></div>
+  <div id="pl-vault-sheet" role="dialog" aria-label="Sanctuary Playlists">
+    <div class="plv-head">
+      <span class="plv-title">Sanctuary</span>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button id="plv-auto-btn" class="plv-chip is-on" type="button">AUTO NEXT</button>
+        <button id="plv-close-btn" class="bare-btn" aria-label="Close" style="min-width:28px;min-height:28px;">
+          <svg viewBox="0 0 24 24" style="width:18px;height:18px;"><path class="icon-stroke" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+    </div>
+    <div class="plv-create">
+      <input id="plv-name-input" class="plv-input" type="text" placeholder="New playlist..." />
+      <button id="plv-create-btn" class="plv-chip is-on" type="button">+</button>
+    </div>
+    <div id="plv-pills" class="plv-pills"></div>
+    <div id="plv-tracks" class="plv-tracks"></div>
+    <div class="plv-actions">
+      <button id="plv-add-cur-btn" class="seg-btn is-on" type="button">+ Current Track</button>
+      <button id="plv-play-btn" class="seg-btn" type="button">Play Queue</button>
+    </div>
+  </div>
+
   <div id="toast-pill"></div>
 </div>
 
@@ -2870,7 +3043,10 @@
     zenMode: false,
     replayGain: true,
     carMode: false,
-    scrobbleLog: []
+    scrobbleLog: [],
+    activePlaylistId: null,
+    playlistAutoNext: true,
+    preventBackgroundRestart: true
   };
 
   function loadPrefs() {
@@ -3278,6 +3454,16 @@
     btnScrobbleExport: $("btn-scrobble-export"),
     proScrobbleCount: $("pro-scrobble-count"),
     proRouteLbl: $("pro-route-lbl"),
+    plVaultBackdrop: $("pl-vault-backdrop"),
+    plVaultSheet: $("pl-vault-sheet"),
+    plvAutoBtn: $("plv-auto-btn"),
+    plvCloseBtn: $("plv-close-btn"),
+    plvNameInput: $("plv-name-input"),
+    plvCreateBtn: $("plv-create-btn"),
+    plvPills: $("plv-pills"),
+    plvTracks: $("plv-tracks"),
+    plvAddCurBtn: $("plv-add-cur-btn"),
+    plvPlayBtn: $("plv-play-btn"),
     toast: $("toast-pill")
   };
 
@@ -3743,6 +3929,8 @@
     if (prefs.repeatMode === "one") {
       audioEl.currentTime = 0;
       AudioEngine.softPlay();
+    } else if (typeof playNextInSanctuary === "function" && playNextInSanctuary()) {
+      return;
     } else {
       nextTrack(true);
     }
@@ -4450,12 +4638,20 @@
       curDx = 0;
       pillEl.setPointerCapture(e.pointerId);
       applyTransform(0, 0.94, 1.06);
+      let heldForSanctuary = false;
       holdTimer = setTimeout(() => {
         if (!active) return;
         longPressed = true;
         haptic("tick");
         applyTransform(0, 1.08, 0.93);
       }, 170);
+      const sanctuaryTimer = setTimeout(() => {
+        if (active && Math.abs(curDx) < 18) {
+          heldForSanctuary = true;
+          haptic("double");
+          showGesturePop("✦");
+        }
+      }, 540);
     });
 
     pillEl.addEventListener("pointermove", (e) => {
@@ -4464,6 +4660,7 @@
       if (!longPressed && Math.abs(dx) > 12) {
         longPressed = true;
         clearTimeout(holdTimer);
+      clearTimeout(sanctuaryTimer);
       }
       if (!longPressed) return;
       curDx = dx;
@@ -4500,8 +4697,13 @@
       if (hintR) hintR.classList.remove("show");
 
       if (!longPressed || mode === "none") {
-        haptic("tap");
-        togglePlay();
+        if (heldForSanctuary) {
+          heldForSanctuary = false;
+          openSanctuaryVault();
+        } else {
+          haptic("tap");
+          togglePlay();
+        }
       } else if (mode === "back") {
         AudioEngine.softDipSeek((audioEl.currentTime || 0) - prefs.seekStep);
       } else if (mode === "fwd") {
@@ -4683,6 +4885,7 @@
     let list = state.allRecords.filter((r) => {
       if (prefs.deletedIds && prefs.deletedIds[r.id]) return false;
       if (prefs.hideDemo && !r.id.startsWith("loc_")) return false;
+      if (prefs.excludeVoice && EXCL_RE.test(`${r.title} ${r.artist}`)) return false;
       return r.tracks && r.tracks.length > 0;
     });
     if (!list.length) list = state.allRecords.filter((r) => !(prefs.deletedIds && prefs.deletedIds[r.id]));
@@ -5473,7 +5676,7 @@
         const found = [];
         const lrcMap = new Map();
         const AUDIO_RE = /\.(mp3|flac|wav|m4a|aac|ogg|opus|aiff|wma)$/i;
-        const EXCL_RE = /(whatsapp|call[ _-]?rec|voice[ _-]?note|ringtone|notification|alarm|soundrecorder)/i;
+        const EXCL_RE = /(voicemail|whatsapp|call[ _-]?rec|voice[ _-]?note|ringtone|notification|alarm|soundrecorder|carrier|axis[ _-]?bank|vm[_ -]?\d)/i;
 
         async function walkDir(relPath, depth) {
           if (depth > 2) return;
@@ -7473,6 +7676,206 @@
     syncProEngineUI();
   };
   syncProEngineUI();
+
+
+  /* ==================== V19: HIDDEN SANCTUARY PLAYLIST, BACKGROUND GUARD, OPEN-WITH ==================== */
+  let sanctuaryOpen = false;
+  let sanctuaryCursor = 0;
+
+  function getActiveSanctuaryPlaylist() {
+    if (!Array.isArray(prefs.playlists)) prefs.playlists = [];
+    if (!prefs.playlists.length) {
+      prefs.playlists.push({ id: "pl_sanctuary", name: "Midnight Flow", items: [] });
+      savePrefs();
+    }
+    let pl = prefs.playlists.find((p) => p.id === prefs.activePlaylistId);
+    if (!pl) {
+      pl = prefs.playlists[0];
+      prefs.activePlaylistId = pl.id;
+      savePrefs();
+    }
+    return pl;
+  }
+
+  function playNextInSanctuary() {
+    if (!prefs.playlistAutoNext) return false;
+    const pl = getActiveSanctuaryPlaylist();
+    if (!pl || !Array.isArray(pl.items) || !pl.items.length) return false;
+    const curTrk = getCurrentTrack();
+    let idx = curTrk ? pl.items.findIndex((it) => it.trkId === curTrk.id) : -1;
+    const nextIdx = idx >= 0 ? (idx + 1) % pl.items.length : 0;
+    const target = pl.items[nextIdx];
+    const found = findTrackByIds(target.recId, target.trkId);
+    if (!found) return false;
+    const rIdx = state.visibleRecords.findIndex((r) => r.id === found.rec.id);
+    if (rIdx < 0) return false;
+    const tIdx = Math.max(0, found.rec.tracks.findIndex((t) => t.id === found.trk.id));
+    sanctuaryCursor = nextIdx;
+    loadTrack(rIdx, tIdx, true);
+    showToast(`Sanctuary → ${found.trk.title}`);
+    return true;
+  }
+
+  function renderSanctuaryVault() {
+    if (!el.plvPills || !el.plvTracks) return;
+    const activePl = getActiveSanctuaryPlaylist();
+    if (el.plvAutoBtn) {
+      el.plvAutoBtn.classList.toggle("is-on", !!prefs.playlistAutoNext);
+    }
+    el.plvPills.innerHTML = "";
+    prefs.playlists.forEach((pl) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "plv-chip" + (pl.id === activePl.id ? " is-on" : "");
+      b.textContent = `${pl.name} (${pl.items.length})`;
+      b.addEventListener("click", () => {
+        prefs.activePlaylistId = pl.id;
+        savePrefs();
+        haptic("tick");
+        renderSanctuaryVault();
+      });
+      el.plvPills.appendChild(b);
+    });
+
+    el.plvTracks.innerHTML = "";
+    const curTrk = getCurrentTrack();
+    if (!activePl.items.length) {
+      el.plvTracks.innerHTML = `<div class="qp-empty">Empty sanctuary.<br/>Tap <b>+ Current Track</b> to add your favorite flow.</div>`;
+      return;
+    }
+    activePl.items.forEach((item, idx) => {
+      const found = findTrackByIds(item.recId, item.trkId);
+      if (!found) return;
+      const isCur = curTrk && found.trk.id === curTrk.id;
+      const row = document.createElement("div");
+      row.className = "plv-row" + (isCur ? " is-active" : "");
+      row.innerHTML = `
+        <span class="plv-row-sub">${String(idx + 1).padStart(2, "0")}</span>
+        <span class="plv-row-title">${found.trk.title}</span>
+        <span class="plv-row-sub">${found.trk.duration ? formatTime(found.trk.duration) : ""}</span>
+      `;
+      row.addEventListener("click", () => {
+        const rIdx = state.visibleRecords.findIndex((r) => r.id === found.rec.id);
+        if (rIdx < 0) return;
+        const tIdx = Math.max(0, found.rec.tracks.findIndex((t) => t.id === found.trk.id));
+        sanctuaryCursor = idx;
+        haptic("tap");
+        closeSanctuaryVault();
+        loadTrack(rIdx, tIdx, true);
+      });
+      el.plvTracks.appendChild(row);
+    });
+  }
+
+  function openSanctuaryVault() {
+    sanctuaryOpen = true;
+    renderSanctuaryVault();
+    if (el.plVaultBackdrop) el.plVaultBackdrop.classList.add("is-open");
+    if (el.plVaultSheet) el.plVaultSheet.classList.add("is-open");
+    pushBackState("sanctuary");
+  }
+  function closeSanctuaryVault() {
+    if (!sanctuaryOpen) return;
+    sanctuaryOpen = false;
+    if (el.plVaultBackdrop) el.plVaultBackdrop.classList.remove("is-open");
+    if (el.plVaultSheet) el.plVaultSheet.classList.remove("is-open");
+  }
+
+  if (el.plvCloseBtn) el.plvCloseBtn.addEventListener("click", closeSanctuaryVault);
+  if (el.plVaultBackdrop) el.plVaultBackdrop.addEventListener("click", closeSanctuaryVault);
+  if (el.plvAutoBtn) {
+    el.plvAutoBtn.addEventListener("click", () => {
+      prefs.playlistAutoNext = !prefs.playlistAutoNext;
+      savePrefs();
+      renderSanctuaryVault();
+      haptic("tick");
+      showToast(prefs.playlistAutoNext ? "Auto-Next ON" : "Auto-Next OFF");
+    });
+  }
+  if (el.plvCreateBtn && el.plvNameInput) {
+    el.plvCreateBtn.addEventListener("click", () => {
+      const name = (el.plvNameInput.value || "").trim();
+      if (!name) return;
+      const newPl = { id: "pl_" + Date.now(), name: name.slice(0, 24), items: [] };
+      prefs.playlists.unshift(newPl);
+      prefs.activePlaylistId = newPl.id;
+      el.plvNameInput.value = "";
+      savePrefs();
+      haptic("tap");
+      renderSanctuaryVault();
+    });
+  }
+  if (el.plvAddCurBtn) {
+    el.plvAddCurBtn.addEventListener("click", () => {
+      const rec = getCurrentRecord();
+      const trk = getCurrentTrack();
+      if (!rec || !trk) return;
+      const pl = getActiveSanctuaryPlaylist();
+      if (!pl.items.some((x) => x.trkId === trk.id)) {
+        pl.items.push({ recId: rec.id, trkId: trk.id });
+        savePrefs();
+      }
+      haptic("double");
+      renderSanctuaryVault();
+      showToast(`Added to ${pl.name}`);
+    });
+  }
+  if (el.plvPlayBtn) {
+    el.plvPlayBtn.addEventListener("click", () => {
+      const pl = getActiveSanctuaryPlaylist();
+      if (!pl.items.length) return;
+      const first = pl.items[0];
+      const found = findTrackByIds(first.recId, first.trkId);
+      if (!found) return;
+      const rIdx = state.visibleRecords.findIndex((r) => r.id === found.rec.id);
+      if (rIdx < 0) return;
+      const tIdx = Math.max(0, found.rec.tracks.findIndex((t) => t.id === found.trk.id));
+      closeSanctuaryVault();
+      loadTrack(rIdx, tIdx, true);
+    });
+  }
+
+  // Android "Open With" external audio file handler (Capacitor App URL / Intent)
+  function ingestExternalAudioUrl(rawUrl) {
+    if (!rawUrl || typeof rawUrl !== "string") return;
+    const cap = window.Capacitor;
+    const playUrl = (cap && cap.convertFileSrc && rawUrl.startsWith("file://"))
+      ? cap.convertFileSrc(rawUrl)
+      : rawUrl;
+    const decoded = decodeURIComponent(rawUrl.split("/").pop() || "External Audio");
+    const meta = parseBasicFilename(decoded);
+    const extId = "ext_" + Date.now();
+    const rec = {
+      id: extId,
+      title: meta.title.toUpperCase(),
+      artist: meta.artist.toUpperCase(),
+      colors: ["#ff7a1a", "#38bdf8"],
+      lossless: /\.(flac|wav|alac|aiff)$/i.test(decoded),
+      addedAt: Date.now(),
+      art: makeSleeveSVG(meta.title, "OPEN WITH", "#141824", "#273049", "#ff8c2b", 0),
+      tracks: [{ id: extId + "_t0", title: meta.title, artist: meta.artist, duration: 0, url: playUrl, lossless: false }]
+    };
+    state.allRecords.unshift(rec);
+    applySort();
+    const idx = state.visibleRecords.findIndex((r) => r.id === extId);
+    if (idx >= 0) {
+      openDeck(idx, 0, true, false);
+      showToast(`Opened: ${meta.title}`);
+    }
+  }
+
+  (function bindOpenWithIntent() {
+    const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+    if (!capApp || !capApp.getLaunchUrl) return;
+    capApp.getLaunchUrl().then((res) => {
+      if (res && res.url) ingestExternalAudioUrl(res.url);
+    }).catch(() => {});
+    if (capApp.addListener) {
+      capApp.addListener("appUrlOpen", (res) => {
+        if (res && res.url) ingestExternalAudioUrl(res.url);
+      });
+    }
+  })();
 
   /* ==================== INSTANT FRAME-1 BOOT ==================== */
   loadLocalCache();
