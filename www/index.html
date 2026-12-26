@@ -2019,26 +2019,18 @@
 
 
   /* ==================== V15: ULTRA-MINIMALIST + TIME STONE STAR VAULT + GESTURE ANIMATIONS ==================== */
-  /* Even cleaner crates & dock: fade secondary artist text slightly, keep focus on vinyl & glass */
   #crate-artist, #deck-artist {
     opacity: 0.72;
     letter-spacing: 0.16em;
   }
-  /* Subtle golden time-stone aura on fav-dot when active */
-  .fav-dot.is-on {
-    background: radial-gradient(circle at 35% 35%, #fff7cc, #fbbf24 55%, #ea580c 100%);
-    box-shadow: 0 0 10px rgba(251, 191, 36, 0.85);
-  }
-  /* Liquid spring animation for swipe-back center sleeve */
   .record-card.is-snapping {
     transition: transform 380ms cubic-bezier(0.22, 1.28, 0.36, 1) !important;
   }
-  /* Time Stone / Sanctum Vault Modal (hidden behind the fav-dot star!) */
   #vault-backdrop {
     position: fixed;
     inset: 0;
     z-index: 84;
-    background: radial-gradient(circle at 50% 35%, rgba(251, 191, 36, 0.14), rgba(0, 0, 0, 0.78) 65%);
+    background: radial-gradient(circle at 50% 35%, rgba(16, 185, 129, 0.22), rgba(2, 6, 6, 0.84) 68%);
     opacity: 0;
     pointer-events: none;
     transition: opacity 280ms ease;
@@ -2054,69 +2046,66 @@
     bottom: max(14px, var(--safe-bottom));
     max-width: 420px;
     margin: 0 auto;
-    max-height: 78vh;
+    max-height: 82vh;
     overflow-y: auto;
     border-radius: 28px;
-    background: linear-gradient(165deg, rgba(22, 24, 34, 0.94), rgba(9, 10, 16, 0.98));
-    border: 1px solid rgba(251, 191, 36, 0.34);
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72), 0 0 36px rgba(251, 191, 36, 0.14);
-    padding: 20px 18px 22px;
+    background: linear-gradient(165deg, rgba(10, 24, 20, 0.96), rgba(5, 10, 9, 0.99));
+    border: 1px solid rgba(52, 211, 153, 0.38);
+    box-shadow: 0 26px 72px rgba(0, 0, 0, 0.82), 0 0 42px rgba(16, 185, 129, 0.22);
+    padding: 18px 18px 22px;
     color: #f8fafc;
     z-index: 86;
     transform: translate3d(0, 112%, 0) scale(0.96);
     transition: transform 360ms cubic-bezier(0.22, 1.18, 0.36, 1);
+    scrollbar-width: none;
   }
+  #vault-sheet::-webkit-scrollbar { display: none; }
   #vault-sheet.is-open {
     transform: translate3d(0, 0, 0) scale(1);
   }
   .vault-sigil {
-    width: 42px;
-    height: 42px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
-    margin: 0 auto 10px;
+    margin: 0 auto 8px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: radial-gradient(circle at 35% 30%, #fef08a, #f59e0b 60%, #b45309 100%);
-    color: #0b0d12;
-    font-size: 20px;
+    background: radial-gradient(circle at 35% 28%, #ecfdf5, #34d399 48%, #059669 100%);
+    color: #022c22;
+    font-size: 18px;
     font-weight: 900;
-    box-shadow: 0 0 24px rgba(251, 191, 36, 0.55);
+    box-shadow: 0 0 28px rgba(16, 185, 129, 0.72);
   }
   .vault-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
-    margin-top: 12px;
+    margin-top: 8px;
   }
   .vault-btn {
-    height: 40px;
+    height: 38px;
     border-radius: 14px;
     border: 1px solid rgba(255, 255, 255, 0.12);
     background: rgba(255, 255, 255, 0.05);
     color: #f8fafc;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
     cursor: pointer;
-    transition: transform 140ms ease, border-color 180ms ease;
+    transition: transform 140ms ease, border-color 180ms ease, background 180ms ease;
   }
   .vault-btn:active { transform: scale(0.95); }
-  .vault-btn.is-gold {
-    border-color: rgba(251, 191, 36, 0.55);
-    color: #fde68a;
-    background: rgba(251, 191, 36, 0.12);
-  }
   .vault-note {
-    margin-top: 12px;
+    margin-top: 10px;
     width: 100%;
-    min-height: 76px;
+    min-height: 62px;
     border-radius: 14px;
     border: 1px solid rgba(255, 255, 255, 0.12);
     background: rgba(0, 0, 0, 0.35);
     color: #f8fafc;
     padding: 10px 12px;
-    font-size: 12.5px;
+    font-size: 12px;
     font-family: inherit;
     resize: none;
     outline: none;
@@ -2127,41 +2116,12 @@
     color: rgba(248, 250, 252, 0.58);
     display: flex;
     justify-content: space-between;
+    align-items: center;
   }
-  /* Beat-reactive ambient glow when playing */
   #ambient-aurora.is-pulsing {
     transition: opacity 120ms ease;
   }
-
-
-  /* ==================== V16: DISSOLVE-SLIDE PREMIUM CRATE WHEEL ==================== */
-  #wheel-stage {
-    -webkit-mask-image: linear-gradient(
-      to bottom,
-      transparent 0%,
-      rgba(0,0,0,0.22) 14%,
-      #000 32%,
-      #000 68%,
-      rgba(0,0,0,0.22) 86%,
-      transparent 100%
-    );
-    mask-image: linear-gradient(
-      to bottom,
-      transparent 0%,
-      rgba(0,0,0,0.22) 14%,
-      #000 32%,
-      #000 68%,
-      rgba(0,0,0,0.22) 86%,
-      transparent 100%
-    );
-  }
-  .record-card {
-    contain: layout style paint;
-  }
-
-
-
-  /* ==================== V17: CONTINUOUS CROSS-DISSOLVE & COMMUTE SHIELD ==================== */
+/* ==================== V17: CONTINUOUS CROSS-DISSOLVE & COMMUTE SHIELD ==================== */
   .record-card.is-next-layer {
     filter: saturate(1.06);
   }
@@ -2363,6 +2323,351 @@
     display: flex;
     gap: 6px;
     margin-top: 10px;
+  }
+
+
+  /* ==================== V21: SUPREME TIME STONE (HIDDEN IN PLAIN SIGHT + EMERALD MANDALA) ==================== */
+  .fav-dot {
+    display: inline-block !important;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--text-secondary);
+    opacity: 0.24;
+    box-shadow: none;
+    transition: opacity 240ms ease, transform 240ms ease, background 280ms ease, box-shadow 280ms ease;
+  }
+  .fav-dot.is-on {
+    opacity: 1;
+    width: 6px;
+    height: 6px;
+    background: radial-gradient(circle at 35% 35%, #fff7cc, #fbbf24 55%, #ea580c 100%);
+    box-shadow: 0 0 10px rgba(251, 191, 36, 0.85);
+  }
+  .fav-dot.is-awakening {
+    opacity: 1 !important;
+    transform: scale(2.2);
+    background: radial-gradient(circle at 35% 35%, #ecfdf5, #34d399 50%, #059669 100%) !important;
+    box-shadow: 0 0 18px #10b981, 0 0 36px rgba(16, 185, 129, 0.8) !important;
+  }
+
+  /* Full-Screen Emerald Mandala Awakening Portal */
+  #timestone-portal {
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.22) 0%, rgba(4, 12, 10, 0.86) 62%, rgba(0, 0, 0, 0.96) 100%);
+    opacity: 0;
+    transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #timestone-portal.is-active {
+    opacity: 1;
+  }
+  .ts-mandala {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: scale(0.35);
+    transition: transform 520ms cubic-bezier(0.22, 1.18, 0.36, 1);
+  }
+  #timestone-portal.is-active .ts-mandala {
+    transform: scale(1);
+  }
+  .ts-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1.5px solid rgba(52, 211, 153, 0.65);
+    box-shadow: 0 0 24px rgba(16, 185, 129, 0.45), inset 0 0 18px rgba(16, 185, 129, 0.25);
+    animation: tsSpinCW 9s linear infinite;
+  }
+  .ts-ring::before {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border: 1.2px solid rgba(110, 231, 183, 0.52);
+    transform: rotate(45deg);
+    border-radius: 10px;
+  }
+  .ts-ring-inner {
+    position: absolute;
+    inset: 34px;
+    border-radius: 50%;
+    border: 1.5px dashed rgba(167, 243, 208, 0.72);
+    animation: tsSpinCCW 6s linear infinite;
+  }
+  .ts-gem {
+    width: 34px;
+    height: 46px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    background: radial-gradient(circle at 38% 30%, #ffffff 0%, #a7f3d0 28%, #10b981 68%, #047857 100%);
+    box-shadow: 0 0 32px #10b981, 0 0 64px rgba(52, 211, 153, 0.85);
+    animation: tsPulse 1.6s ease-in-out infinite;
+  }
+  @keyframes tsSpinCW {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes tsSpinCCW {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+  }
+  @keyframes tsPulse {
+    0%, 100% { transform: scale(1); filter: brightness(1); }
+    50% { transform: scale(1.12); filter: brightness(1.25); }
+  }
+
+  /* Upgrade Vault Sheet to Emerald Time Stone Supreme Sanctum */
+  #vault-backdrop {
+    background: radial-gradient(circle at 50% 30%, rgba(16, 185, 129, 0.22), rgba(2, 6, 6, 0.84) 68%) !important;
+  }
+  #vault-sheet {
+    background: linear-gradient(165deg, rgba(10, 24, 20, 0.96), rgba(5, 10, 9, 0.99)) !important;
+    border: 1px solid rgba(52, 211, 153, 0.38) !important;
+    box-shadow: 0 26px 72px rgba(0, 0, 0, 0.82), 0 0 42px rgba(16, 185, 129, 0.22) !important;
+  }
+  .vault-sigil {
+    background: radial-gradient(circle at 35% 28%, #ecfdf5, #34d399 48%, #059669 100%) !important;
+    box-shadow: 0 0 28px rgba(16, 185, 129, 0.72) !important;
+    color: #022c22 !important;
+  }
+  .vault-title-emerald {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #6ee7b7;
+  }
+  .vault-sub-emerald {
+    text-align: center;
+    font-size: 10.5px;
+    color: rgba(167, 243, 208, 0.58);
+    margin-top: 3px;
+    letter-spacing: 0.06em;
+  }
+  .vault-sec-lbl {
+    margin-top: 12px;
+    margin-bottom: 6px;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(110, 231, 183, 0.65);
+  }
+  .vault-btn.is-emerald {
+    border-color: rgba(52, 211, 153, 0.55);
+    color: #a7f3d0;
+    background: rgba(16, 185, 129, 0.14);
+  }
+  .vault-btn.is-active {
+    border-color: #34d399;
+    background: rgba(16, 185, 129, 0.28);
+    color: #ecfdf5;
+    box-shadow: 0 0 14px rgba(16, 185, 129, 0.32);
+  }
+  .vault-row-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+  }
+
+
+  /* ==================== V22: CHRONO-ROTATOR & 7-ERA DISSOLVING APP MORPHING ==================== */
+  #bg-stage, #vinyl-disc, #deck-dock, .jelly-pill, #tonearm-arm, #vinyl-label, #vinyl-sheen {
+    transition: background 520ms cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 520ms cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 520ms cubic-bezier(0.22, 1, 0.36, 1),
+                border-radius 520ms cubic-bezier(0.22, 1, 0.36, 1),
+                filter 480ms ease;
+  }
+  #era-dissolve-veil {
+    position: fixed;
+    inset: 0;
+    z-index: 94;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(circle at 50% 45%, rgba(16, 185, 129, 0.34), rgba(0, 0, 0, 0.65));
+    transition: opacity 340ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #era-dissolve-veil.is-morphing { opacity: 1; }
+
+  .chrono-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 10px 0 8px;
+    padding: 12px 10px 10px;
+    border-radius: 20px;
+    background: rgba(16, 185, 129, 0.06);
+    border: 1px solid rgba(52, 211, 153, 0.22);
+  }
+  .chrono-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    width: 100%;
+  }
+  .chrono-step-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(52, 211, 153, 0.38);
+    background: rgba(16, 185, 129, 0.12);
+    color: #a7f3d0;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .chrono-step-btn:active { transform: scale(0.9); }
+  #chrono-dial {
+    position: relative;
+    width: 114px;
+    height: 114px;
+    border-radius: 50%;
+    background:
+      repeating-conic-gradient(from 0deg, rgba(52, 211, 153, 0.16) 0deg 2deg, transparent 2deg 15deg),
+      radial-gradient(circle at 35% 30%, #11342b, #061814 68%, #030a08);
+    border: 1.5px solid rgba(52, 211, 153, 0.55);
+    box-shadow: 0 0 26px rgba(16, 185, 129, 0.28), inset 0 0 18px rgba(16, 185, 129, 0.2);
+    touch-action: none;
+    cursor: grab;
+    will-change: transform;
+  }
+  #chrono-dial::after {
+    content: "";
+    position: absolute;
+    top: 9px;
+    left: 50%;
+    width: 5px;
+    height: 18px;
+    margin-left: -2.5px;
+    border-radius: 99px;
+    background: #6ee7b7;
+    box-shadow: 0 0 10px #34d399;
+  }
+  .chrono-core {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 28px;
+    height: 28px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ecfdf5, #10b981 65%, #047857);
+    box-shadow: 0 0 16px rgba(52, 211, 153, 0.8);
+    pointer-events: none;
+  }
+  #chrono-era-year {
+    margin-top: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    color: #34d399;
+  }
+  #chrono-era-name {
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #ecfdf5;
+    margin-top: 2px;
+  }
+  #chrono-era-desc {
+    font-size: 10.5px;
+    color: rgba(167, 243, 208, 0.65);
+    margin-top: 2px;
+    text-align: center;
+  }
+
+  /* 1. 1920s Gramophone */
+  html[data-era="gramophone"] #bg-stage {
+    background: radial-gradient(circle at 50% 25%, #3b2814 0%, #1c1208 65%, #0c0703 100%) !important;
+  }
+  html[data-era="gramophone"] #vinyl-disc {
+    background:
+      repeating-radial-gradient(circle at 50% 50%, rgba(217, 170, 99, 0.12) 0px, rgba(217, 170, 99, 0.12) 1px, transparent 1px, transparent 3.5px),
+      radial-gradient(circle at 35% 30%, #4b3216 0%, #1e1307 55%, #0b0702 100%) !important;
+    box-shadow: 0 22px 46px rgba(0, 0, 0, 0.65), inset 0 0 0 4px rgba(212, 162, 76, 0.45) !important;
+  }
+  html[data-era="gramophone"] #tonearm-arm {
+    background: linear-gradient(90deg, #8c6222, #f0c975 48%, #6d4914) !important;
+  }
+  html[data-era="gramophone"] #deck-dock {
+    background: rgba(34, 22, 10, 0.82) !important;
+    border-color: rgba(212, 162, 76, 0.36) !important;
+  }
+
+  /* 2. 1970s Hi-Fi Vinyl */
+  html[data-era="vinyl70"] #bg-stage {
+    background: linear-gradient(160deg, #2b1d14 0%, #18110c 55%, #0d0907 100%) !important;
+  }
+  html[data-era="vinyl70"] #deck-dock {
+    background: rgba(38, 25, 17, 0.84) !important;
+    border-color: rgba(245, 158, 11, 0.28) !important;
+  }
+
+  /* 3. 1990s Cassette Walkman */
+  html[data-era="cassette90"] #bg-stage {
+    background: linear-gradient(155deg, #1b2230 0%, #101520 55%, #090c12 100%) !important;
+  }
+  html[data-era="cassette90"] #vinyl-disc {
+    border-radius: 22% !important;
+    background:
+      radial-gradient(circle at 30% 50%, #0b0d12 0 11%, #38bdf8 11% 13%, transparent 13%),
+      radial-gradient(circle at 70% 50%, #0b0d12 0 11%, #38bdf8 11% 13%, transparent 13%),
+      linear-gradient(165deg, #273042 0%, #151a24 100%) !important;
+    box-shadow: 0 22px 46px rgba(0, 0, 0, 0.55), inset 0 0 0 2px rgba(148, 163, 184, 0.35) !important;
+  }
+  html[data-era="cassette90"] #vinyl-label { border-radius: 16% !important; }
+
+  /* 4. 2000s Silver CD / iPod */
+  html[data-era="cd2000"] #bg-stage {
+    background: linear-gradient(155deg, #d6dce5 0%, #c0cad8 50%, #aeb9c9 100%) !important;
+  }
+  html[data-era="cd2000"] #vinyl-disc {
+    background:
+      conic-gradient(from 0deg, #e2e8f0, #93c5fd, #f9a8d4, #fde68a, #a7f3d0, #e2e8f0, #cbd5e1, #e2e8f0) !important;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.25), inset 0 0 0 2px rgba(255, 255, 255, 0.85) !important;
+  }
+
+  /* 5. 2035 Hologram Deck */
+  html[data-era="holo2035"] #bg-stage {
+    background: radial-gradient(circle at 30% 20%, #06283d 0%, #041222 55%, #020610 100%) !important;
+  }
+  html[data-era="holo2035"] #vinyl-disc {
+    background:
+      repeating-radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.22) 0px, rgba(56, 189, 248, 0.22) 1px, transparent 1px, transparent 6px),
+      radial-gradient(circle at 35% 30%, rgba(56, 189, 248, 0.28) 0%, rgba(16, 185, 129, 0.14) 55%, rgba(2, 6, 23, 0.65) 100%) !important;
+    box-shadow: 0 0 38px rgba(56, 189, 248, 0.42), inset 0 0 0 2px rgba(125, 211, 252, 0.65) !important;
+  }
+  html[data-era="holo2035"] #deck-dock {
+    background: rgba(6, 22, 38, 0.62) !important;
+    border-color: rgba(56, 189, 248, 0.38) !important;
+  }
+
+  /* 6. 2050 Quantum Core */
+  html[data-era="quantum2050"] #bg-stage {
+    background: radial-gradient(circle at 50% 38%, #042f2e 0%, #020c10 58%, #000000 100%) !important;
+  }
+  html[data-era="quantum2050"] #vinyl-disc {
+    background:
+      radial-gradient(circle at 50% 50%, rgba(167, 243, 208, 0.35) 0%, rgba(16, 185, 129, 0.22) 32%, rgba(56, 189, 248, 0.12) 60%, transparent 74%) !important;
+    box-shadow: 0 0 54px rgba(16, 185, 129, 0.55), inset 0 0 28px rgba(52, 211, 153, 0.45) !important;
+  }
+  html[data-era="quantum2050"] #deck-dock {
+    background: rgba(4, 24, 22, 0.58) !important;
+    border-color: rgba(52, 211, 153, 0.42) !important;
   }
 
 </style>
@@ -2943,25 +3248,68 @@
   <div id="gesture-pop"></div>
   <div id="crate-swipe-pill"></div>
   <div id="az-pop">A</div>
-    <!-- ================= DOCTOR STRANGE TIME STONE VAULT (HIDDEN BEHIND STAR) ================= -->
-  <div id="vault-backdrop"></div>
-  <div id="vault-sheet" role="dialog" aria-label="Sanctum Vault">
-    <div class="vault-sigil">✦</div>
-    <div style="text-align:center;font-size:13px;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;color:#fde68a;">Time Stone Vault</div>
-    <div style="text-align:center;font-size:11px;color:rgba(248,250,252,0.52);margin-top:3px;">Hidden inside the star • Zero clutter</div>
+    <!-- ================= SUPREME TIME STONE PORTAL & SANCTUM ================= -->
+  <div id="era-dissolve-veil" aria-hidden="true"></div>
+  <div id="timestone-portal" aria-hidden="true">
+    <div class="ts-mandala">
+      <div class="ts-ring"></div>
+      <div class="ts-ring-inner"></div>
+      <div class="ts-gem"></div>
+    </div>
+  </div>
 
-    <div class="vault-grid">
-      <button id="vault-export-btn" class="vault-btn is-gold" type="button">Export Backup JSON</button>
-      <button id="vault-import-btn" class="vault-btn" type="button">Restore Backup JSON</button>
-      <button id="vault-zen-btn" class="vault-btn" type="button">Vinyl Zen Mode</button>
-      <button id="vault-resume-btn" class="vault-btn" type="button">Exact Resume: ON</button>
+  <div id="vault-backdrop"></div>
+  <div id="vault-sheet" role="dialog" aria-label="Time Stone Supreme Sanctum">
+    <div class="vault-sigil">✦</div>
+    <div class="vault-title-emerald">Time Stone Sanctum</div>
+    <div class="vault-sub-emerald">Supreme Core • Rotate Past ⇄ Future</div>
+
+    <div class="chrono-wrap">
+      <div class="chrono-row">
+        <button id="chrono-prev-btn" class="chrono-step-btn" type="button" aria-label="Past Era">↺</button>
+        <div id="chrono-dial" role="slider" aria-label="Time Stone Chrono Rotator">
+          <div class="chrono-core"></div>
+        </div>
+        <button id="chrono-next-btn" class="chrono-step-btn" type="button" aria-label="Future Era">↻</button>
+      </div>
+      <div id="chrono-era-year">2026 • PRESENT</div>
+      <div id="chrono-era-name">LIQUID GLASS VINYL</div>
+      <div id="chrono-era-desc">Signature modern hi-fi glass &amp; vinyl</div>
     </div>
 
-    <textarea id="vault-note" class="vault-note" placeholder="Secret studio / listening notes (saved locally)..."></textarea>
+    <div class="vault-sec-lbl">Time Manipulation</div>
+    <div class="vault-row-3">
+      <button id="ts-time-slow" class="vault-btn" type="button">0.85× Reverb</button>
+      <button id="ts-time-norm" class="vault-btn is-active" type="button">1.00× Pure</button>
+      <button id="ts-time-fast" class="vault-btn" type="button">1.15× Rush</button>
+    </div>
+
+    <div class="vault-sec-lbl">Audio Reality Profiles</div>
+    <div class="vault-row-3">
+      <button id="ts-gear-dac" class="vault-btn" type="button">M40x + DAC</button>
+      <button id="ts-gear-stage" class="vault-btn" type="button">Studio Stage</button>
+      <button id="ts-gear-vinyl" class="vault-btn" type="button">Warm Vinyl</button>
+    </div>
+
+    <div class="vault-sec-lbl">Dimension &amp; Atmosphere</div>
+    <div class="vault-grid" style="margin-top:0;">
+      <button id="ts-rain-btn" class="vault-btn" type="button">Monsoon Rain: OFF</button>
+      <button id="vault-zen-btn" class="vault-btn" type="button">Vinyl Zen Mode</button>
+      <button id="vault-resume-btn" class="vault-btn" type="button">Exact Resume: ON</button>
+      <button id="ts-rewind-btn" class="vault-btn is-emerald" type="button">↺ Time Rewind -15s</button>
+    </div>
+
+    <div class="vault-sec-lbl">Vault Archive</div>
+    <div class="vault-grid" style="margin-top:0;">
+      <button id="vault-export-btn" class="vault-btn is-emerald" type="button">Export Full JSON</button>
+      <button id="vault-import-btn" class="vault-btn" type="button">Restore Full JSON</button>
+    </div>
+
+    <textarea id="vault-note" class="vault-note" placeholder="Sanctum studio notes (auto-saved locally)..."></textarea>
     <div class="vault-stats">
       <span id="vault-spins-lbl">Spins: 0</span>
       <span id="vault-favs-lbl">Favs: 0</span>
-      <button id="vault-close-btn" class="bare-btn" style="min-height:24px;padding:2px 8px;color:#fde68a;font-size:11px;font-weight:800;">SEAL</button>
+      <button id="vault-close-btn" class="bare-btn" style="min-height:24px;padding:2px 8px;color:#6ee7b7;font-size:11px;font-weight:800;">SEAL STONE</button>
     </div>
   </div>
   <input id="vault-file-input" type="file" accept=".json,application/json" style="display:none;" />
@@ -2999,6 +3347,7 @@
 
   /* ==================== PERSISTENT PREFS ==================== */
   const STORAGE_KEY = "md_vinyl_diamond_v1";
+  const EXCL_RE = /(voicemail|whatsapp|call[ _-]?rec|voice[ _-]?note|ringtone|notification|alarm|soundrecorder|carrier|axis[ _-]?bank|vm[_ -]?\d)/i;
   const DEFAULT_PREFS = {
     theme: "glass",
     accent: "orange",
@@ -3046,7 +3395,8 @@
     scrobbleLog: [],
     activePlaylistId: null,
     playlistAutoNext: true,
-    preventBackgroundRestart: true
+    preventBackgroundRestart: true,
+    chronoEraIdx: 4
   };
 
   function loadPrefs() {
@@ -3447,6 +3797,22 @@
     vaultFavsLbl: $("vault-favs-lbl"),
     vaultCloseBtn: $("vault-close-btn"),
     vaultFileInput: $("vault-file-input"),
+    tsPortal: $("timestone-portal"),
+    tsTimeSlow: $("ts-time-slow"),
+    tsTimeNorm: $("ts-time-norm"),
+    tsTimeFast: $("ts-time-fast"),
+    tsGearDac: $("ts-gear-dac"),
+    tsGearStage: $("ts-gear-stage"),
+    tsGearVinyl: $("ts-gear-vinyl"),
+    tsRainBtn: $("ts-rain-btn"),
+    tsRewindBtn: $("ts-rewind-btn"),
+    eraVeil: $("era-dissolve-veil"),
+    chronoDial: $("chrono-dial"),
+    chronoPrevBtn: $("chrono-prev-btn"),
+    chronoNextBtn: $("chrono-next-btn"),
+    chronoEraYear: $("chrono-era-year"),
+    chronoEraName: $("chrono-era-name"),
+    chronoEraDesc: $("chrono-era-desc"),
     proOutputBadge: $("pro-output-badge"),
     swReplayGain: $("sw-replaygain"),
     swCarMode: $("sw-carmode"),
@@ -4301,6 +4667,7 @@
     updateFavIcons();
     updateMediaSession();
     if (typeof resetCrossfadeState === "function") resetCrossfadeState();
+    if (typeof applyReplayGainLevel === "function") applyReplayGainLevel();
     if (typeof renderLyricsView === "function" && state.lyricsOpen) renderLyricsView();
 
     if (autoPlay) {
@@ -4630,22 +4997,27 @@
       requestAnimationFrame(step);
     }
 
+    let heldForSanctuary = false;
+    let sanctuaryTimer = null;
+
     pillEl.addEventListener("pointerdown", (e) => {
       active = true;
       longPressed = false;
+      heldForSanctuary = false;
       mode = "none";
       startX = e.clientX;
       curDx = 0;
       pillEl.setPointerCapture(e.pointerId);
       applyTransform(0, 0.94, 1.06);
-      let heldForSanctuary = false;
+      clearTimeout(holdTimer);
+      clearTimeout(sanctuaryTimer);
       holdTimer = setTimeout(() => {
         if (!active) return;
         longPressed = true;
         haptic("tick");
         applyTransform(0, 1.08, 0.93);
       }, 170);
-      const sanctuaryTimer = setTimeout(() => {
+      sanctuaryTimer = setTimeout(() => {
         if (active && Math.abs(curDx) < 18) {
           heldForSanctuary = true;
           haptic("double");
@@ -4657,10 +5029,13 @@
     pillEl.addEventListener("pointermove", (e) => {
       if (!active) return;
       const dx = e.clientX - startX;
+      if (Math.abs(dx) > 18) {
+        heldForSanctuary = false;
+        clearTimeout(sanctuaryTimer);
+      }
       if (!longPressed && Math.abs(dx) > 12) {
         longPressed = true;
         clearTimeout(holdTimer);
-      clearTimeout(sanctuaryTimer);
       }
       if (!longPressed) return;
       curDx = dx;
@@ -4693,17 +5068,20 @@
       if (!active) return;
       active = false;
       clearTimeout(holdTimer);
+      clearTimeout(sanctuaryTimer);
       if (hintL) hintL.classList.remove("show");
       if (hintR) hintR.classList.remove("show");
 
+      if (heldForSanctuary) {
+        heldForSanctuary = false;
+        openSanctuaryVault();
+        runSpringBack();
+        return;
+      }
+
       if (!longPressed || mode === "none") {
-        if (heldForSanctuary) {
-          heldForSanctuary = false;
-          openSanctuaryVault();
-        } else {
-          haptic("tap");
-          togglePlay();
-        }
+        haptic("tap");
+        togglePlay();
       } else if (mode === "back") {
         AudioEngine.softDipSeek((audioEl.currentTime || 0) - prefs.seekStep);
       } else if (mode === "fwd") {
@@ -5520,6 +5898,8 @@
   }
   function handleBackNavigation() {
     if (metroOpen) { closeMetroAmbient(); return true; }
+    if (typeof sanctuaryOpen !== "undefined" && sanctuaryOpen) { closeSanctuaryVault(); return true; }
+    if (typeof vaultOpen !== "undefined" && vaultOpen) { closeVault(); return true; }
     if (pendingDelete) { closeDeleteSheet(); return true; }
     if (state.searchOpen) { closeSearch(); return true; }
     if (state.lyricsOpen) { closeLyrics(); return true; }
@@ -5676,7 +6056,6 @@
         const found = [];
         const lrcMap = new Map();
         const AUDIO_RE = /\.(mp3|flac|wav|m4a|aac|ogg|opus|aiff|wma)$/i;
-        const EXCL_RE = /(voicemail|whatsapp|call[ _-]?rec|voice[ _-]?note|ringtone|notification|alarm|soundrecorder|carrier|axis[ _-]?bank|vm[_ -]?\d)/i;
 
         async function walkDir(relPath, depth) {
           if (depth > 2) return;
@@ -6063,21 +6442,10 @@
     }
     if (!document.hidden) {
       state.gyroBaseBeta = null;
-      AutoAudioSync.scanCapacitor(false);
-  if (prefs.exactResume && prefs.lastPosSec > 2 && savedIdx >= 0) {
-    const rec = state.visibleRecords[savedIdx];
-    const trk = rec && rec.tracks && rec.tracks[prefs.lastTrackIdx || 0];
-    if (trk) {
-      loadTrack(savedIdx, prefs.lastTrackIdx || 0, false);
-      audioEl.addEventListener("loadedmetadata", function onceMeta() {
-        audioEl.removeEventListener("loadedmetadata", onceMeta);
-        if (prefs.lastPosSec < (audioEl.duration || 0) - 2) {
-          audioEl.currentTime = prefs.lastPosSec;
-        }
-      });
-    }
-  }
-  setTimeout(() => enrichLocalTagsAndDurations(), 1200);
+      // Never reload or interrupt currently playing/loaded track on resume!
+      if (!audioEl.src) {
+        AutoAudioSync.scanCapacitor(false);
+      }
       wakeLoop();
     }
   });
@@ -7385,16 +7753,229 @@
   }
 
 
-  /* ==================== V15: DOCTOR STRANGE "TIME STONE" VAULT (HIDDEN STAR) ==================== */
+  /* ==================== V22: SUPREME TIME STONE + CHRONO-ROTATOR + SMART ENGINES ==================== */
   let vaultOpen = false;
-  function openVault() {
+  let rainSrc = null, rainGain = null, rainOn = false;
+  let spaceReverbNode = null, spaceWetGain = null, spaceReverbOn = false;
+
+  const CHRONO_ERAS = [
+    { id: "gramophone", year: "1920s • PAST", name: "BRASS GRAMOPHONE", desc: "78 RPM warm acoustic horn + vintage crackle", angle: -135, eq: "tube", stage: false, crackle: true, rate: 0.96, reverb: false },
+    { id: "vinyl70", year: "1970s • PAST", name: "ANALOG HI-FI DECK", desc: "Warm wood & classic tube vinyl", angle: -90, eq: "tube", stage: true, crackle: true, rate: 1.0, reverb: false },
+    { id: "cassette90", year: "1990s • PAST", name: "CASSETTE WALKMAN", desc: "Dual-reel tape deck + warm analog punch", angle: -45, eq: "sub", stage: true, crackle: false, rate: 1.0, reverb: false },
+    { id: "cd2000", year: "2000s • PAST", name: "SILVER CD / IPOD", desc: "Crisp metallic disc + clean vocal clarity", angle: -18, eq: "vocal", stage: false, crackle: false, rate: 1.0, reverb: false },
+    { id: "present", year: "2026 • PRESENT", name: "LIQUID GLASS VINYL", desc: "Signature minimalist MD Vinyl hi-fi", angle: 0, eq: "flat", stage: false, crackle: false, rate: 1.0, reverb: false },
+    { id: "holo2035", year: "2035 • FUTURE", name: "HOLOGRAM DECK", desc: "Translucent neon disc + wide spatial stage", angle: 65, eq: "vocal", stage: true, crackle: false, rate: 1.0, reverb: true },
+    { id: "quantum2050", year: "2050 • FUTURE", name: "QUANTUM ENERGY CORE", desc: "Pure orbital resonance + ethereal air", angle: 135, eq: "sub", stage: true, crackle: false, rate: 0.94, reverb: true }
+  ];
+
+  function applyChronoEra(idx, withDissolve) {
+    const safeIdx = Math.max(0, Math.min(CHRONO_ERAS.length - 1, Number(idx)));
+    const era = CHRONO_ERAS[safeIdx];
+    prefs.chronoEraIdx = safeIdx;
+
+    if (withDissolve && el.eraVeil) {
+      el.eraVeil.classList.add("is-morphing");
+      setTimeout(() => { if (el.eraVeil) el.eraVeil.classList.remove("is-morphing"); }, 340);
+    }
+
+    if (era.id === "present") document.documentElement.removeAttribute("data-era");
+    else document.documentElement.setAttribute("data-era", era.id);
+
+    if (el.chronoDial) el.chronoDial.style.transform = `rotate(${era.angle}deg)`;
+    if (el.chronoEraYear) el.chronoEraYear.textContent = era.year;
+    if (el.chronoEraName) el.chronoEraName.textContent = era.name;
+    if (el.chronoEraDesc) el.chronoEraDesc.textContent = era.desc;
+
+    if (withDissolve) {
+      prefs.directBypass = false;
+      prefs.eqPreset = era.eq;
+      prefs.warmthOn = era.stage;
+      prefs.vinylCrackle = era.crackle;
+      prefs.playbackRate = era.rate;
+      audioEl.playbackRate = era.rate;
+      setTimeSpaceReverb(era.reverb);
+      savePrefs();
+      AudioEngine.applyDSP();
+      updateVinylCrackle();
+      syncSettingsUI();
+      syncEqUI();
+      syncDockToggles();
+      syncTimeStoneUI();
+      haptic("double");
+      showToast(`${era.year.split(" ")[0]} • ${era.name}`);
+    }
+  }
+
+  if (el.chronoDial) {
+    let cActive = false, cLastAng = 0, cAccum = 0, cx = 0, cy = 0;
+    const getAng = (e) => Math.atan2(e.clientY - cy, e.clientX - cx) * (180 / Math.PI);
+    el.chronoDial.addEventListener("pointerdown", (e) => {
+      const r = el.chronoDial.getBoundingClientRect();
+      cx = r.left + r.width / 2;
+      cy = r.top + r.height / 2;
+      cActive = true;
+      cAccum = 0;
+      cLastAng = getAng(e);
+      el.chronoDial.setPointerCapture(e.pointerId);
+    });
+    el.chronoDial.addEventListener("pointermove", (e) => {
+      if (!cActive) return;
+      const ang = getAng(e);
+      let d = ang - cLastAng;
+      if (d > 180) d -= 360;
+      if (d < -180) d += 360;
+      cLastAng = ang;
+      cAccum += d;
+      if (Math.abs(cAccum) >= 34) {
+        const step = cAccum > 0 ? 1 : -1;
+        cAccum = 0;
+        const next = Math.max(0, Math.min(CHRONO_ERAS.length - 1, (prefs.chronoEraIdx ?? 4) + step));
+        if (next !== prefs.chronoEraIdx) applyChronoEra(next, true);
+      }
+    });
+    const endChrono = () => { cActive = false; };
+    el.chronoDial.addEventListener("pointerup", endChrono);
+    el.chronoDial.addEventListener("pointercancel", endChrono);
+  }
+  if (el.chronoPrevBtn) {
+    el.chronoPrevBtn.addEventListener("click", () => {
+      const next = Math.max(0, (prefs.chronoEraIdx ?? 4) - 1);
+      applyChronoEra(next, true);
+    });
+  }
+  if (el.chronoNextBtn) {
+    el.chronoNextBtn.addEventListener("click", () => {
+      const next = Math.min(CHRONO_ERAS.length - 1, (prefs.chronoEraIdx ?? 4) + 1);
+      applyChronoEra(next, true);
+    });
+  }
+
+  function playTimeStoneChime() {
+    AudioEngine.ensure();
+    if (!AudioEngine.ctx) return;
+    try {
+      const now = AudioEngine.ctx.currentTime;
+      [528, 792, 1056].forEach((freq, i) => {
+        const osc = AudioEngine.ctx.createOscillator();
+        const g = AudioEngine.ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now + i * 0.06);
+        g.gain.setValueAtTime(0.0008, now + i * 0.06);
+        g.gain.exponentialRampToValueAtTime(0.08 / (i + 1), now + i * 0.06 + 0.05);
+        g.gain.exponentialRampToValueAtTime(0.0005, now + i * 0.06 + 0.65);
+        osc.connect(g);
+        g.connect(AudioEngine.ctx.destination);
+        osc.start(now + i * 0.06);
+        osc.stop(now + i * 0.06 + 0.68);
+      });
+    } catch (_) {}
+  }
+
+  function setTimeSpaceReverb(enable) {
+    spaceReverbOn = !!enable;
+    AudioEngine.ensure();
+    if (!AudioEngine.ctx || !AudioEngine.limiter) return;
+    try {
+      if (!spaceReverbNode) {
+        const sr = AudioEngine.ctx.sampleRate || 44100;
+        const len = Math.floor(sr * 2.2);
+        const ir = AudioEngine.ctx.createBuffer(2, len, sr);
+        for (let ch = 0; ch < 2; ch++) {
+          const d = ir.getChannelData(ch);
+          for (let i = 0; i < len; i++) {
+            d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6);
+          }
+        }
+        spaceReverbNode = AudioEngine.ctx.createConvolver();
+        spaceReverbNode.buffer = ir;
+        spaceWetGain = AudioEngine.ctx.createGain();
+        spaceWetGain.gain.value = 0;
+        AudioEngine.limiter.connect(spaceReverbNode);
+        spaceReverbNode.connect(spaceWetGain);
+        spaceWetGain.connect(AudioEngine.ctx.destination);
+      }
+      spaceWetGain.gain.setTargetAtTime(spaceReverbOn ? 0.34 : 0, AudioEngine.ctx.currentTime, 0.14);
+    } catch (_) {}
+  }
+
+  function toggleMonsoonRain() {
+    rainOn = !rainOn;
+    AudioEngine.ensure();
+    if (AudioEngine.ctx) {
+      if (rainOn && !rainSrc) {
+        try {
+          const sr = AudioEngine.ctx.sampleRate || 44100;
+          const len = sr * 4;
+          const buf = AudioEngine.ctx.createBuffer(2, len, sr);
+          for (let ch = 0; ch < 2; ch++) {
+            const d = buf.getChannelData(ch);
+            let b0 = 0, b1 = 0, b2 = 0;
+            for (let i = 0; i < len; i++) {
+              const w = Math.random() * 2 - 1;
+              b0 = 0.997 * b0 + w * 0.029;
+              b1 = 0.985 * b1 + w * 0.032;
+              b2 = 0.950 * b2 + w * 0.048;
+              d[i] = (b0 + b1 + b2 + w * 0.018) * 0.28;
+            }
+          }
+          rainSrc = AudioEngine.ctx.createBufferSource();
+          rainSrc.buffer = buf;
+          rainSrc.loop = true;
+          const lp = AudioEngine.ctx.createBiquadFilter();
+          lp.type = "lowpass";
+          lp.frequency.value = 1800;
+          rainGain = AudioEngine.ctx.createGain();
+          rainGain.gain.value = 0;
+          rainSrc.connect(lp);
+          lp.connect(rainGain);
+          rainGain.connect(AudioEngine.ctx.destination);
+          rainSrc.start();
+        } catch (_) {}
+      }
+      if (rainGain) {
+        try { rainGain.gain.setTargetAtTime(rainOn ? 0.14 : 0, AudioEngine.ctx.currentTime, 0.2); } catch (_) {}
+      }
+    }
+    syncTimeStoneUI();
+    haptic("tap");
+    showToast(rainOn ? "Monsoon Rain Ambience ON" : "Monsoon Rain OFF");
+  }
+
+  function syncTimeStoneUI() {
+    const r = Number(prefs.playbackRate) || 1.0;
+    if (el.tsTimeSlow) el.tsTimeSlow.classList.toggle("is-active", r < 0.92);
+    if (el.tsTimeNorm) el.tsTimeNorm.classList.toggle("is-active", r >= 0.92 && r <= 1.08);
+    if (el.tsTimeFast) el.tsTimeFast.classList.toggle("is-active", r > 1.08);
+    if (el.tsGearDac) el.tsGearDac.classList.toggle("is-active", !!prefs.directBypass);
+    if (el.tsGearStage) el.tsGearStage.classList.toggle("is-active", !prefs.directBypass && !!prefs.warmthOn && !prefs.vinylCrackle);
+    if (el.tsGearVinyl) el.tsGearVinyl.classList.toggle("is-active", !prefs.directBypass && !!prefs.vinylCrackle);
+    if (el.tsRainBtn) {
+      el.tsRainBtn.textContent = `Monsoon Rain: ${rainOn ? "ON" : "OFF"}`;
+      el.tsRainBtn.classList.toggle("is-active", rainOn);
+    }
+    if (el.vaultResumeBtn) el.vaultResumeBtn.textContent = `Exact Resume: ${prefs.exactResume ? "ON" : "OFF"}`;
+  }
+
+  function openVault(withPortal) {
+    if (vaultOpen) return;
+    if (withPortal && el.tsPortal) {
+      playTimeStoneChime();
+      haptic("heavy");
+      el.tsPortal.classList.add("is-active");
+      setTimeout(() => {
+        el.tsPortal.classList.remove("is-active");
+        openVault(false);
+      }, 640);
+      return;
+    }
     vaultOpen = true;
     if (el.vaultNote) el.vaultNote.value = prefs.vaultNote || "";
     const totalSpins = Object.values(prefs.playCounts || {}).reduce((a, b) => a + (Number(b) || 0), 0);
     const totalFavs = Object.keys(prefs.favorites || {}).length;
     if (el.vaultSpinsLbl) el.vaultSpinsLbl.textContent = `Spins: ${totalSpins}`;
     if (el.vaultFavsLbl) el.vaultFavsLbl.textContent = `Favs: ${totalFavs}`;
-    if (el.vaultResumeBtn) el.vaultResumeBtn.textContent = `Exact Resume: ${prefs.exactResume ? "ON" : "OFF"}`;
+    applyChronoEra(prefs.chronoEraIdx ?? 4, false);
+    syncTimeStoneUI();
     if (el.vaultBackdrop) el.vaultBackdrop.classList.add("is-open");
     if (el.vaultSheet) el.vaultSheet.classList.add("is-open");
     haptic("double");
@@ -7408,31 +7989,130 @@
     if (el.vaultSheet) el.vaultSheet.classList.remove("is-open");
   }
 
-  // Secret Time Stone trigger: 3 rapid taps on crate-fav-dot or deck-fav-dot (or hold on crate-fav-dot)
   [el.crateFavDot, el.deckFavDot].forEach((dot) => {
     if (!dot) return;
     let taps = 0, tTimer = null, holdT = null;
     dot.style.pointerEvents = "auto";
-    dot.style.padding = "8px";
-    dot.style.margin = "-8px";
+    dot.style.padding = "10px";
+    dot.style.margin = "-10px";
     dot.addEventListener("pointerdown", () => {
-      holdT = setTimeout(() => { taps = 0; openVault(); }, 520);
+      dot.classList.add("is-awakening");
+      holdT = setTimeout(() => {
+        taps = 0;
+        dot.classList.remove("is-awakening");
+        openVault(true);
+      }, 560);
     }, { passive: true });
     dot.addEventListener("click", (e) => {
       e.stopPropagation();
       clearTimeout(holdT);
+      dot.classList.remove("is-awakening");
       taps++;
       clearTimeout(tTimer);
       if (taps >= 3) {
         taps = 0;
-        openVault();
+        openVault(true);
       } else {
         tTimer = setTimeout(() => { taps = 0; }, 520);
       }
     });
-    dot.addEventListener("pointerup", () => clearTimeout(holdT), { passive: true });
-    dot.addEventListener("pointercancel", () => clearTimeout(holdT), { passive: true });
+    const cancelWake = () => {
+      clearTimeout(holdT);
+      dot.classList.remove("is-awakening");
+    };
+    dot.addEventListener("pointerup", cancelWake, { passive: true });
+    dot.addEventListener("pointercancel", cancelWake, { passive: true });
   });
+
+  if (el.tsTimeSlow) {
+    el.tsTimeSlow.addEventListener("click", () => {
+      prefs.playbackRate = 0.85;
+      audioEl.playbackRate = 0.85;
+      setTimeSpaceReverb(true);
+      savePrefs();
+      syncTimeStoneUI();
+      haptic("tap");
+      showToast("Time Dilation: 0.85× Slowed + Reverb");
+    });
+  }
+  if (el.tsTimeNorm) {
+    el.tsTimeNorm.addEventListener("click", () => {
+      prefs.playbackRate = 1.0;
+      audioEl.playbackRate = 1.0;
+      setTimeSpaceReverb(false);
+      savePrefs();
+      syncTimeStoneUI();
+      haptic("tick");
+      showToast("Time Restored: 1.00× Pure");
+    });
+  }
+  if (el.tsTimeFast) {
+    el.tsTimeFast.addEventListener("click", () => {
+      prefs.playbackRate = 1.15;
+      audioEl.playbackRate = 1.15;
+      setTimeSpaceReverb(false);
+      savePrefs();
+      syncTimeStoneUI();
+      haptic("tap");
+      showToast("Time Rush: 1.15×");
+    });
+  }
+  if (el.tsGearDac) {
+    el.tsGearDac.addEventListener("click", () => {
+      prefs.directBypass = true;
+      prefs.warmthOn = false;
+      prefs.vinylCrackle = false;
+      savePrefs();
+      AudioEngine.applyDSP();
+      syncSettingsUI();
+      syncEqUI();
+      syncDockToggles();
+      syncTimeStoneUI();
+      haptic("double");
+      showToast("M40x + DAC Bit-Perfect Bypass");
+    });
+  }
+  if (el.tsGearStage) {
+    el.tsGearStage.addEventListener("click", () => {
+      prefs.directBypass = false;
+      prefs.warmthOn = true;
+      prefs.vinylCrackle = false;
+      prefs.eqPreset = "flat";
+      savePrefs();
+      AudioEngine.applyDSP();
+      syncSettingsUI();
+      syncEqUI();
+      syncDockToggles();
+      syncTimeStoneUI();
+      haptic("double");
+      showToast("Studio Stage + BS2B Crossfeed");
+    });
+  }
+  if (el.tsGearVinyl) {
+    el.tsGearVinyl.addEventListener("click", () => {
+      prefs.directBypass = false;
+      prefs.warmthOn = true;
+      prefs.vinylCrackle = true;
+      prefs.eqPreset = "tube";
+      savePrefs();
+      AudioEngine.applyDSP();
+      updateVinylCrackle();
+      syncSettingsUI();
+      syncEqUI();
+      syncDockToggles();
+      syncTimeStoneUI();
+      haptic("double");
+      showToast("Warm 90s Vinyl Mode");
+    });
+  }
+  if (el.tsRainBtn) el.tsRainBtn.addEventListener("click", toggleMonsoonRain);
+  if (el.tsRewindBtn) {
+    el.tsRewindBtn.addEventListener("click", () => {
+      AudioEngine.softDipSeek(Math.max(0, (audioEl.currentTime || 0) - 15));
+      haptic("double");
+      showToast("↺ Time Rewound -15s");
+    });
+  }
 
   if (el.vaultCloseBtn) el.vaultCloseBtn.addEventListener("click", closeVault);
   if (el.vaultBackdrop) el.vaultBackdrop.addEventListener("click", closeVault);
@@ -7440,7 +8120,7 @@
     el.vaultResumeBtn.addEventListener("click", () => {
       prefs.exactResume = !prefs.exactResume;
       savePrefs();
-      el.vaultResumeBtn.textContent = `Exact Resume: ${prefs.exactResume ? "ON" : "OFF"}`;
+      syncTimeStoneUI();
       haptic("tick");
     });
   }
@@ -7481,6 +8161,8 @@
         syncDockToggles();
         syncEqUI();
         applySort();
+        applyChronoEra(prefs.chronoEraIdx ?? 4, false);
+        syncTimeStoneUI();
         haptic("double");
         showToast("Time Stone restored");
       } catch (_) { showToast("Invalid backup JSON"); }
@@ -7488,16 +8170,9 @@
     });
   }
 
-  // Also close vault on Android Back
-  const origBack = handleBackNavigation;
-  window.removeEventListener("popstate", () => {});
-  window.addEventListener("popstate", () => {
-    if (vaultOpen) { closeVault(); return; }
-    origBack();
-  });
+  applyChronoEra(prefs.chronoEraIdx ?? 4, false);
 
-
-  /* ==================== V17: ADAPTIVE HEADPHONE MEMORY & COMMUTE GUARD ==================== */
+/* ==================== V17: ADAPTIVE HEADPHONE MEMORY & COMMUTE GUARD ==================== */
   const GEAR_MEM_KEY = "md_vinyl_gear_mem_v1";
   let gearMem = {};
   try { gearMem = JSON.parse(localStorage.getItem(GEAR_MEM_KEY) || "{}"); } catch (_) {}
@@ -7753,7 +8428,17 @@
         <span class="plv-row-sub">${String(idx + 1).padStart(2, "0")}</span>
         <span class="plv-row-title">${found.trk.title}</span>
         <span class="plv-row-sub">${found.trk.duration ? formatTime(found.trk.duration) : ""}</span>
+        <button class="bare-btn plv-rm" aria-label="Remove" style="min-width:26px;min-height:26px;padding:2px;opacity:0.65;">
+          <svg viewBox="0 0 24 24" style="width:14px;height:14px;"><path class="icon-stroke" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
       `;
+      row.querySelector(".plv-rm").addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        activePl.items.splice(idx, 1);
+        savePrefs();
+        haptic("tick");
+        renderSanctuaryVault();
+      });
       row.addEventListener("click", () => {
         const rIdx = state.visibleRecords.findIndex((r) => r.id === found.rec.id);
         if (rIdx < 0) return;
@@ -7761,7 +8446,7 @@
         sanctuaryCursor = idx;
         haptic("tap");
         closeSanctuaryVault();
-        loadTrack(rIdx, tIdx, true);
+        openDeck(rIdx, tIdx, true, false);
       });
       el.plvTracks.appendChild(row);
     });
@@ -7896,7 +8581,21 @@
   renderWheelFrame();
   syncCrateFooterToCenter();
   updatePlayUI();
+  if (prefs.exactResume && prefs.lastPosSec > 2 && savedIdx >= 0) {
+    const rec = state.visibleRecords[savedIdx];
+    const trk = rec && rec.tracks && rec.tracks[prefs.lastTrackIdx || 0];
+    if (trk) {
+      loadTrack(savedIdx, prefs.lastTrackIdx || 0, false);
+      audioEl.addEventListener("loadedmetadata", function onceBootMeta() {
+        audioEl.removeEventListener("loadedmetadata", onceBootMeta);
+        if (prefs.lastPosSec < (audioEl.duration || 0) - 2) {
+          audioEl.currentTime = prefs.lastPosSec;
+        }
+      });
+    }
+  }
   AutoAudioSync.scanCapacitor(false);
+  setTimeout(() => enrichLocalTagsAndDurations(), 1200);
 })();
 </script>
 </body>
